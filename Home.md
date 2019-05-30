@@ -18,7 +18,7 @@
         `flatDir { dirs '/path/to/Progress-Grabl/build/libs/' }`
     `}`
     `dependencies {`
-        `// Remember to replace this version number with your own version`
+        ``
         `classpath "io.gitlab.grabl:grabl:0.2.0-dev+develop.4f6aab9"`
     `}`
 `}`
@@ -28,3 +28,20 @@
         `jcenter()`
     `}`
 `}`
+
+    buildscript {
+        repositories {
+            flatDir { dirs '../Progress-Grabl/build/libs/' }
+        }
+        dependencies {
+            // Remember to replace this version number with your own version
+            classpath "io.gitlab.grabl:grabl:0.2.0-dev+develop.4f6aab9"
+        }
+    }
+    
+    allprojects {
+        repositories {
+            jcenter()
+        }
+    }
+

@@ -28,9 +28,9 @@
             jcenter()
         }
     }
-
+    
     apply plugin: 'io.gitlab.grabl.grabl'
-
+    
 5. Now you can use the gradle tasks in that build.gradle, like so:
 
     // This sets some global variables to the plugin, such as propath and where 
@@ -39,7 +39,7 @@
         propath = files('src')
         rcodeDir = 'build/rcode'
     }
-
+    
     // This is a default task found in the original grabl project found here: https://grabl.gitlab.io/
     compileAbl {
         source('src/abl')
@@ -47,7 +47,7 @@
     
         destinationDir = abl.rcodeDir
     }
-
+    
     // This is a new task added in Progress-Grabl, all of its options match the PCT task
     // PCTCreateDatabase (found here: https://github.com/Riverside-Software/pct/wiki/PCTCreateDatabase)
     task createDb(type: io.gitlab.grabl.CreateDatabase) {

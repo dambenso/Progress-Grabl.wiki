@@ -13,22 +13,6 @@
 
 4. Add the folder containing the jars as a repository and add Progress-Grabl to your classpath by adding this code to your `build.gradle`:
 
-`buildscript {`
-    `repositories {`
-        `flatDir { dirs '/path/to/Progress-Grabl/build/libs/' }`
-    `}`
-    `dependencies {`
-        ``
-        `classpath "io.gitlab.grabl:grabl:0.2.0-dev+develop.4f6aab9"`
-    `}`
-`}`
-
-`allprojects {`
-    `repositories {`
-        `jcenter()`
-    `}`
-`}`
-
     buildscript {
         repositories {
             flatDir { dirs '../Progress-Grabl/build/libs/' }
@@ -45,3 +29,30 @@
         }
     }
 
+    apply plugin: 'io.gitlab.grabl.grabl'
+
+5. Now you can use the gradle tasks in that build.gradle, like so:
+
+    // This sets some global variables to the plugin, such as propath and where 
+    // rcode is stored
+    abl {
+        propath = files('src')
+        rcodeDir = 'build/rcode'
+    }
+
+    // This is a default task found in the original grabl project found here: https://grabl.gitlab.io/
+    compileAbl {
+        source('src/abl')
+        include('**/*.p')
+    
+        destinationDir = abl.rcodeDir
+    }
+
+    // This is a new task added in Progress-Grabl, all of its options match the PCT task
+    // PCTCreateDatabase (found here: https://github.com/Riverside-Software/pct/wiki/PCTCreateDatabase)
+    task createDb(type: io.gitlab.grabl.CreateDatabase) {
+        dbName = "foofoo"
+        destDir = "build"
+        sourceDb = '/psc/120/dlc/sports2020.db'
+        largeFiles = true
+    }

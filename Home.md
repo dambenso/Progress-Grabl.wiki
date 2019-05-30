@@ -31,7 +31,6 @@
     }
     
     apply plugin: 'io.gitlab.grabl.grabl'
-    
 ```
 
 5. Now you can use the gradle tasks in that build.gradle, like so:
@@ -60,5 +59,4 @@
         sourceDb = '/psc/120/dlc/sports2020.db'
         largeFiles = true
     }
-
 ```

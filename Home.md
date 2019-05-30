@@ -13,6 +13,7 @@
 
 4. Add the folder containing the jars as a repository and add Progress-Grabl to your classpath by adding this code to your `build.gradle`:
 
+```
     buildscript {
         repositories {
             flatDir { dirs '../Progress-Grabl/build/libs/' }
@@ -31,8 +32,11 @@
     
     apply plugin: 'io.gitlab.grabl.grabl'
     
+```
+
 5. Now you can use the gradle tasks in that build.gradle, like so:
 
+```
     // This sets some global variables to the plugin, such as propath and where 
     // rcode is stored
     abl {
@@ -56,3 +60,5 @@
         sourceDb = '/psc/120/dlc/sports2020.db'
         largeFiles = true
     }
+
+```

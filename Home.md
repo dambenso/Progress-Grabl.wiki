@@ -36,6 +36,8 @@
 5. Now you can use the gradle tasks in that build.gradle, like so:
 
 ```
+    apply plugin: 'base'
+
     // This sets some global variables to the plugin, such as propath and where 
     // rcode is stored
     abl {

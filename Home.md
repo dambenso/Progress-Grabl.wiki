@@ -2,7 +2,7 @@
 
 ## To use this plugin locally:
 
-1. Clone this repository to your local filesystem
+1. Clone this repository to your local filesystem via the command `git clone https://github.com/dambenso/Progress-Grabl.git`
 
 2. `cd` into the `Progress-Grabl` repository and run `./gradlew build`
   - This will build up the jars of this plugin in `Progress-Grabl/build/libs`. The version number will be shown in the build log, which will look something like: `Inferred project: grabl, version: 0.2.0-dev+develop.4f6aab9`. This version number will be important in the next step.

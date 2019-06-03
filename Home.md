@@ -15,78 +15,82 @@
 4. Add the folder containing the jars as a repository and add Progress-Grabl to your classpath by adding this code to your `build.gradle`:
 
 ```
-    buildscript {
-        repositories {
-            flatDir { dirs '../Progress-Grabl/build/libs/' }
-        }
-        dependencies {
-            // Remember to replace this version number with your own version
-            classpath "io.gitlab.grabl:grabl:0.2.0-dev+develop.4f6aab9"
-        }
+buildscript {
+    repositories {
+        flatDir { dirs '../Progress-Grabl/build/libs/' }
     }
-    
-    allprojects {
-        repositories {
-            jcenter()
-        }
+    dependencies {
+        // Remember to replace this version number with your own version
+        classpath "io.gitlab.grabl:grabl:0.2.0-dev+develop.4f6aab9"
     }
+}
     
-    apply plugin: 'io.gitlab.grabl.grabl'
+allprojects {
+    repositories {
+        jcenter()
+    }
+}
+    
+apply plugin: 'io.gitlab.grabl.grabl'
 ```
 
 5. Now you can use the gradle tasks in that build.gradle, like so:
 
 ```
-    apply plugin: 'base'
+apply plugin: 'base'
 
-    // This sets some global variables to the plugin, such as propath and where 
-    // rcode is stored
-    abl {
-        propath = files('src')
-        rcodeDir = 'build/rcode'
-    }
+// This sets some global variables to the plugin, such as propath and where 
+// rcode is stored
+abl { 
+    propath = files('src')
+    rcodeDir = 'build/rcode'
+}
     
-    // This is a default task found in the original grabl project found here: https://grabl.gitlab.io/
-    compileAbl {
-        source('src/abl')
-        include('**/*.p')
+// This is a default task found in the original grabl project found here: https://grabl.gitlab.io/
+compileAbl {
+    source('src/abl')
+    include('**/*.p')
     
-        destinationDir = abl.rcodeDir
-    }
+    destinationDir = abl.rcodeDir
+}
     
-    // This is a new task added in Progress-Grabl, all of its options match the PCT task
-    // PCTCreateDatabase (found here: https://github.com/Riverside-Software/pct/wiki/PCTCreateDatabase)
-    task createDb(type: io.gitlab.grabl.CreateDatabase) {
-        dbName = "foofoo"
-        destDir = "build"
-        sourceDb = '/psc/120/dlc/sports2020.db'
-        largeFiles = true
-    }
+// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// PCTCreateDatabase (found here: https://github.com/Riverside-Software/pct/wiki/PCTCreateDatabase)
+task createDb(type: io.gitlab.grabl.CreateDatabase) {
+    dbName = "foofoo"
+    destDir = "build"
+    sourceDb = '/psc/120/dlc/sports2020.db'
+    largeFiles = true
+}
 
-    // This is a new task added in Progress-Grabl, all of its options match the PCT task
-    // PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
-    task createDb(type: io.gitlab.grabl.CreateProcedureLibrary) {
-        destFile = 'this.pl'
-        cpInternal = 'UTF-8'
-        defaultExcludes = false
-    }
+// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
+task createDb(type: io.gitlab.grabl.CreateProcedureLibrary) {
+    destFile = 'this.pl'
+    cpInternal = 'UTF-8'
+    defaultExcludes = false
+}
 
-    // This is a new task added in Progress-Grabl, all of its options match the PCT task
-    // PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
-    // This example loads multiple files
-    task loadSchema(type: io.gitlab.grabl.LoadSchema) {
-        source([
-            'src/delta1.df',
-            'src/delta2.df',
-        ])
-        unfreeze = true
-    }
+// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// PCTConnection (found here: https://github.com/Riverside-Software/pct/wiki/PCTConnection) 
+// This creates a reusable DBConnection with the id 'foodb'
+task createConnection(type: io.gitlab.grabl.DBConnection) {
+    dbName = 'sports2020'
+    dbDir = 'testdb/'
+    id = 'foodb'
+    singleUser = true
+}
 
-    // This is a new task added in Progress-Grabl, all of its options match the PCT task
-    // PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
-    // This example loads one file
-    task loadSchema(type: io.gitlab.grabl.LoadSchema) {
-        source 'src/delta1.df'
-        commitWhenErrors = false
-    }
+// This is a new task added in Progress-Grabl, all of its options match the PCT task
+// PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
+// This example loads all schema files in a folder that ends with a .df into a database.
+// This reuses the database connection of the task createConnection by referring to its id.
+task loadSchema(type: io.gitlab.grabl.LoadSchema) {
+    dependsOn createConnection
+
+    source 'schema'
+    include '*.df'
+
+    refid = "foodb"
+}
 ```

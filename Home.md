@@ -66,8 +66,27 @@
     // This is a new task added in Progress-Grabl, all of its options match the PCT task
     // PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
     task createDb(type: io.gitlab.grabl.CreateProcedureLibrary) {
-        task.destFile = 'this.pl'
-        task.cpInternal = 'UTF-8'
-        task.defaultExcludes = false
+        destFile = 'this.pl'
+        cpInternal = 'UTF-8'
+        defaultExcludes = false
+    }
+
+    // This is a new task added in Progress-Grabl, all of its options match the PCT task
+    // PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
+    // This example loads multiple files
+    task loadSchema(type: io.gitlab.grabl.LoadSchema) {
+        source([
+            'src/delta1.df',
+            'src/delta2.df',
+        ])
+        unfreeze = true
+    }
+
+    // This is a new task added in Progress-Grabl, all of its options match the PCT task
+    // PCTLoadSchema (found here: https://github.com/Riverside-Software/pct/wiki/PCTLoadSchema) 
+    // This example loads one file
+    task loadSchema(type: io.gitlab.grabl.LoadSchema) {
+        source 'src/delta1.df'
+        commitWhenErrors = false
     }
 ```

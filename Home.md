@@ -65,7 +65,7 @@ task createDb(type: io.gitlab.grabl.CreateDatabase) {
 
 // This is a new task added in Progress-Grabl, all of its options match the PCT task
 // PCTLibrary (found here: https://github.com/Riverside-Software/pct/wiki/PCTLibrary)
-task createDb(type: io.gitlab.grabl.CreateProcedureLibrary) {
+task createPL(type: io.gitlab.grabl.CreateProcedureLibrary) {
     destFile = 'this.pl'
     cpInternal = 'UTF-8'
     defaultExcludes = false

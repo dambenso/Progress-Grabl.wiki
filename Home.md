@@ -6,11 +6,11 @@
     - `git clone https://github.com/dambenso/Progress-Grabl.git`
 
 2. `cd` into the `Progress-Grabl` repository and run `./gradlew build`
-  - This will build up the jars of this plugin in `Progress-Grabl/build/libs`. The version number will be shown in the build log, which will look something like: `Inferred project: grabl, version: 0.2.0-dev+develop.4f6aab9`. This version number will be important in the next step.
+    - This will build up the jars of this plugin in `Progress-Grabl/build/libs`. The version number will be shown in the build log, which will look something like: `Inferred project: grabl, version: 0.2.0-dev+develop.4f6aab9`. This version number will be important in the next step.
   - `./gradlew build` will build jars and run the unit tests. To simply build the jars, run `./gradlew assemble`
 
 3. In your local filesystem, create a gradle standalone project.
-  - This can be done by either running `gradle init` or by simply creating your own `build.gradle` in a directory.
+    - This can be done by either running `gradle init` or by simply creating your own `build.gradle` in a directory.
 
 4. Add the folder containing the jars as a repository and add Progress-Grabl to your classpath by adding this code to your `build.gradle`:
 

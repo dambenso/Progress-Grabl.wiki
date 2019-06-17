@@ -1,7 +1,7 @@
 
 Following is an example of how to use the Backup Database task
 
-
+``` groovy
     apply plugin: 'io.gitlab.grabl.grabl'
     apply plugin: 'base'
 
@@ -31,3 +31,4 @@ Following is an example of how to use the Backup Database task
     }
 
     defaultTasks 'clean', 'build'
+```

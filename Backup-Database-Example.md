@@ -14,22 +14,20 @@ Following is an example of how to use the Backup Database task
     }
 
 
-task backupDatabase(type: io.gitlab.grabl.BackupDatabase) {
-    dependsOn createDB
+    task backupDatabase(type: io.gitlab.grabl.BackupDatabase) {
+        dependsOn createDB
 
-    source = "${buildDir}/db/sports2020.db"
-    target = "${buildDir}/db/sports2020.bk"
-    overwrite = true
-}
+        source = "${buildDir}/db/sports2020.db"
+        target = "${buildDir}/db/sports2020.bk"
+        overwrite = true
+    }
 
+    build {
+        dependsOn backupDatabase
+    }
 
-// More boilerplate code
-build {
-    dependsOn backupDatabase
-}
+    clean {
+        delete "${buildDir}"
+    }
 
-clean {
-    delete "${buildDir}"
-}
-
-defaultTasks 'clean', 'build'
+    defaultTasks 'clean', 'build'

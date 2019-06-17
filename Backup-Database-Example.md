@@ -2,18 +2,16 @@
 Following is an example of how to use the Backup Database task
 
 
-
-`
-apply plugin: 'io.gitlab.grabl.grabl'
-apply plugin: 'base'
+    apply plugin: 'io.gitlab.grabl.grabl'
+    apply plugin: 'base'
 
 
-task createDB(type: io.gitlab.grabl.CreateDatabase) {
-    dbName = "sports2020"
-    destDir = "${buildDir}/db"
-    sourceDb = "$System.env.DLC/sports2020"
-    largeFiles = true
-}
+    task createDB(type: io.gitlab.grabl.CreateDatabase) {
+        dbName = "sports2020"
+        destDir = "${buildDir}/db"
+        sourceDb = "$System.env.DLC/sports2020"
+        largeFiles = true
+    }
 
 
 task backupDatabase(type: io.gitlab.grabl.BackupDatabase) {
@@ -35,5 +33,3 @@ clean {
 }
 
 defaultTasks 'clean', 'build'
-
-`

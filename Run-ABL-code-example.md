@@ -43,10 +43,7 @@ Following is an example of how to use the Run ABL Code task
 
 Backup database supports the following properties
 
-| Property| Description |
-| ------ | ----------- |
-| procedure| Required. Path to the procedure to run.  This is dependent on a propath search, so may be relative or absolute |
-| environment| Optional. Accepts a map of environment variables to pass to the procedure to run |
+There are a lot of properties available.  [https://github.com/Riverside-Software/pct/wiki/PCTRun](PCT Run) for the full set.
 
 
 Using environment variables.
@@ -59,7 +56,7 @@ Using environment variables.
     }
 ```
 
-Enabling the profiler.  By default the profiler is not enabled.  You can enable it using the following example.
+Enabling the profiler.  By default the profiler is not enabled.  You can enable it using the following example.  The profiler will generate it's output to the specified output. Other options such as listings, enabled, description, coverage, and statistics options are supported.
 
 ``` groovy
     task runABL(type : io.gitlab.grabl.RunAbl) {

@@ -43,7 +43,7 @@ Following is an example of how to use the Run ABL Code task
 
 Backup database supports the following properties
 
-There are a lot of properties available.  [https://github.com/Riverside-Software/pct/wiki/PCTRun](PCT Run) for the full set.
+There are a lot of properties available.  [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
 
 
 Using environment variables.

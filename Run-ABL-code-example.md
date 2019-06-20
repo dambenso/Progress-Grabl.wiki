@@ -20,7 +20,6 @@ Following is an example of how to use the Run ABL Code task
         dbDir = "${buildDir}/db/"
         id = 'sports2020'
         singleUser = true
-
     }
 
     task runABL(type : io.gitlab.grabl.RunAbl) {
@@ -43,8 +42,9 @@ Following is an example of how to use the Run ABL Code task
 
 Backup database supports the following properties
 
-There are a lot of properties available.  [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
+There are a lot of properties available. See the documentation for [PCT Run](https://github.com/Riverside-Software/pct/wiki/PCTRun) for the full set.
 
+The following child structures are supported as well.
 
 Using environment variables.
 

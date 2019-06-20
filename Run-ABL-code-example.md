@@ -63,7 +63,7 @@ Enabling the profiler.  By default the profiler is not enabled.  You can enable 
 
         procedure = file("src/abl/ablrun.p").path
 
-        profiler() {
+        profiler {
             outputDir = file("${buildDir}/test/profiler")
         }
     }

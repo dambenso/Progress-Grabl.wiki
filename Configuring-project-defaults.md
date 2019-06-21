@@ -11,7 +11,9 @@ Configuring default PROPATH
 
 ```
 
-Configuring default OpenEdge installation directory.  You can specify the default openedge installation directory.  If not specified, then it defaults back to the environment variable value of DLC.
+Configuring default OpenEdge installation directory.  
+
+You can specify the default openedge installation directory.  If not specified, then it defaults back to the environment variable value of DLC.
 
 ``` gradle
     abl {
@@ -21,3 +23,13 @@ Configuring default OpenEdge installation directory.  You can specify the defaul
 ```
 
 
+Configuring default rcode destination directory
+
+You can specify the destination directory for where r-code is saved during a compile.  You can configure this per task, or set it as a global default.
+
+``` gradle
+    abl {
+        rcodeDir= "${buildDir}/rcode"
+    }
+
+```

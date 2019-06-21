@@ -68,3 +68,32 @@ Enabling the profiler.  By default the profiler is not enabled.  You can enable 
         }
     }
 ```
+
+Working with environment variables
+
+It is possible to set environment variables individually or as a map.  The environment variables will be passed to the AVM when it is launched.
+
+When assigning the environment property, all previous values are removed, and the contents of the environment map are copied internally.
+
+Map example
+
+``` groovy
+    task runABL(type : io.gitlab.grabl.RunAbl) {
+
+        procedure = file("src/abl/ablrun.p").path
+
+        environment = ["bob" : "marley", "jim" : "morris"]
+    }
+```
+
+When the "env" function is invoked. An environment variable is added to the existing set of environment variables
+
+``` groovy
+    task runABL(type : io.gitlab.grabl.RunAbl) {
+
+        procedure = file("src/abl/ablrun.p").path
+
+        env ("bob", "marley")
+        env ("jim", "morris")
+    }
+```

@@ -2,11 +2,12 @@
 Following is an example of how to use the Backup Database task
 
 ``` groovy
+    import io.gitlab.grabl.*
     apply plugin: 'io.gitlab.grabl.grabl'
     apply plugin: 'base'
 
 
-    task createDB(type: io.gitlab.grabl.CreateDatabase) {
+    task createDB(type: CreateDatabase) {
         dbName = "sports2020"
         destDir = "${buildDir}/db"
         sourceDb = "$System.env.DLC/sports2020"
@@ -14,7 +15,7 @@ Following is an example of how to use the Backup Database task
     }
 
 
-    task backupDatabase(type: io.gitlab.grabl.BackupDatabase) {
+    task backupDatabase(type: BackupDatabase) {
         dependsOn createDB
 
         source = "${buildDir}/db/sports2020.db"

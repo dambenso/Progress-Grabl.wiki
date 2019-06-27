@@ -7,14 +7,14 @@ Following is an example of how to use the Run ABL Code task
     apply plugin: 'base'
 
 
-    task createDB(type: io.gitlab.grabl.CreateDatabase) {
+    task createDB(type: CreateDatabase) {
         dbName = "sports2020"
         destDir = "${buildDir}/db"
         sourceDb = "$System.env.DLC/sports2020"
         largeFiles = true
     }
 
-    task connectDB(type: io.gitlab.grabl.DBConnection) {
+    task connectDB(type: DBConnection) {
         dependsOn createDB
         dbName = 'sports2020'
         dbDir = "${buildDir}/db/"
@@ -22,7 +22,7 @@ Following is an example of how to use the Run ABL Code task
         singleUser = true
     }
 
-    task runABL(type : io.gitlab.grabl.RunAbl) {
+    task runABL(type : RunAbl) {
         dependsOn connectDB
 
         procedure = file("src/abl/ablrun.p").path
@@ -49,7 +49,7 @@ The following child structures are supported as well.
 Using environment variables.
 
 ``` groovy
-    task runABL(type : io.gitlab.grabl.RunAbl) {
+    task runABL(type : RunAbl) {
 
         procedure = file("src/abl/ablrun.p").path
         env("bob", "marley")
@@ -59,7 +59,7 @@ Using environment variables.
 Enabling the profiler.  By default the profiler is not enabled.  You can enable it using the following example.  The profiler will generate it's output to the specified output. Other options such as listings, enabled, description, coverage, and statistics options are supported.
 
 ``` groovy
-    task runABL(type : io.gitlab.grabl.RunAbl) {
+    task runABL(type : RunAbl) {
 
         procedure = file("src/abl/ablrun.p").path
 
@@ -78,7 +78,7 @@ When assigning the environment property, all previous values are removed, and th
 Map example
 
 ``` groovy
-    task runABL(type : io.gitlab.grabl.RunAbl) {
+    task runABL(type : RunAbl) {
 
         procedure = file("src/abl/ablrun.p").path
 
@@ -89,7 +89,7 @@ Map example
 When the "env" function is invoked. An environment variable is added to the existing set of environment variables
 
 ``` groovy
-    task runABL(type : io.gitlab.grabl.RunAbl) {
+    task runABL(type : RunAbl) {
 
         procedure = file("src/abl/ablrun.p").path
 

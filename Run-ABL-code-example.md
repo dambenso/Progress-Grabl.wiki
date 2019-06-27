@@ -61,11 +61,8 @@ output close.
 
 return "0"
 
-You can find more details here in the [PCTRun documentation] (https://github.com/Riverside-Software/pct/wiki/PCTRun)
-
 ```
 
-The following child structures are supported as well.
 
 ### Enabling the profiler
 

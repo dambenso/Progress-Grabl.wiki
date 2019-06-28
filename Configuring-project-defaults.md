@@ -48,7 +48,7 @@ You can specify the destination directory for where r-code is saved during a com
 
 ## Configuring environment variables
 
-A set of default Environment variables can be configured can be configured.  These are a default set, and task configurations can add additional environment variables, or replace all of the defaults.  These environment variables are passed to any invocation of _progress, _proserve, or other executables that are run externally.
+A set of default Environment variables can be configured for all tasks provided by the plugin.  These are a default set, and task configurations can add additional environment variables, or replace all of the defaults.  These environment variables are passed to any invocation of _progress, _proserve, or other executables that are run externally.
 
 ``` gradle
 

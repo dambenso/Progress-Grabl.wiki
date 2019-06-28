@@ -6,7 +6,7 @@
     - `git clone https://github.com/dambenso/Progress-Grabl.git`
 
 2. `cd` into the `Progress-Grabl` repository and run `./gradlew build`
-    - This will build up the jars of this plugin in `Progress-Grabl/build/libs`. The version number will be shown in the build log, which will look something like: `Inferred project: grabl, version: 0.2.0-dev+develop.4f6aab9`. This version number will be important in the next step.
+    - This will build up the jars of this plugin in `Progress-Grabl/build/libs`. The version number will the group name + the artifact id + the version number.  This version number may change. if you don't know it, you can find it in the build.gradle file near the top.
     - `./gradlew build` will build jars and run the unit tests. To simply build the jars, run `./gradlew assemble`
 
 3. In your local filesystem, create a gradle standalone project.
@@ -21,7 +21,7 @@ buildscript {
     }
     dependencies {
         // Remember to replace this version number with your own version
-        classpath "io.gitlab.grabl:grabl:0.2.0-dev+develop.4f6aab9"
+        classpath "io.gitlab.grabl:grabl:0.2.0"
     }
 }
     

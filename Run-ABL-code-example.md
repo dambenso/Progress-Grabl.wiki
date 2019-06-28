@@ -81,7 +81,7 @@ By default the profiler is not enabled when ABL code is executed.  You can enabl
 
 ## Working with environment variables
 
-It is possible to set environment variables individually or as a map.  The environment variables will be passed to the AVM when it is launched.
+It is possible to set environment variables individually or as a map.  The environment variables will be passed to the AVM when it is launched.  The ABL run task starts with the set of environment variables set as defaults assigned through the abl defaults task. Any environment variables assigned at the task replace or add to the default list.
 
 When assigning the environment property, all previous values are removed, and the contents of the environment map are copied internally.
 
